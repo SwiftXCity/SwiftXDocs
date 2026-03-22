@@ -1,0 +1,84 @@
+---
+title: Production Deployment
+description: How to deploy your SwiftX application for production use.
+---
+
+# Production Deployment
+
+SwiftX is designed for high-performance and scalability. This guide will help you prepare and deploy your application to a production environment.
+
+## Release Build
+
+Always use the **release** configuration when building your app for production. This enables all Swift compiler optimizations and optimizations within SwiftX itself.
+
+```bash
+swift build -c release
+```
+
+## Running the Server
+
+Once built, you can run the executable from the `.build/release/` directory.
+
+### Environment Configuration
+SwiftX natively loads `.env` files. Ensure your production environment variables are correctly set.
+
+```text title=".env"
+PORT=80
+ENV=production
+DEBUG=false
+```
+
+### Start-Up Command
+Ensure you call `app.start` with the appropriate parameters for your host.
+
+```swift
+app.start(port: 80, threads: 8, development: false)
+```
+
+## Advanced Deployment
+
+<Accordions type="single">
+  <Accordion title="Using Docker">
+    ### Dockerize your SwiftX App
+    A simple Dockerfile for a SwiftX application:
+
+    ```dockerfile
+    FROM swift:6.0 AS build
+    WORKDIR /app
+    COPY . .
+    RUN swift build -c release
+
+    FROM swift:6.0-slim
+    WORKDIR /app
+    COPY --from=build /app/.build/release/MyProject /app/server
+    COPY .env .env
+    EXPOSE 80
+    CMD ["./server"]
+    ```
+  </Accordion>
+
+  <Accordion title="Using Nginx/Reverse Proxy">
+    ### Nginx Reverse Proxy
+    It's recommended to root your application through a reverse proxy like Nginx or Cloudflare.
+
+    ```nginx
+    location / {
+        proxy_pass http://localhost:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection 'upgrade';
+        proxy_set_header Host $host;
+        proxy_cache_bypass $http_upgrade;
+    }
+    ```
+  </Accordion>
+</Accordions>
+
+## Optimizing for Multiprocessing
+
+Since SwiftX uses a **Managed Worker Pool**, increasing the `threads` parameter allows you to scale to higher CPU core counts.
+
+```swift
+// Example: Using all available CPU cores
+app.start(threads: ProcessInfo.processInfo.processorCount)
+```

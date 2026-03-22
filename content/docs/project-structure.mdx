@@ -1,0 +1,109 @@
+---
+title: Project Structure
+description: Best practices for organizing a large SwiftX server.
+---
+
+# Project Structure Guide
+
+For small projects, a single `main.swift` or a few files is fine. But as your project grows, you should organize it for better maintainability and developer velocity.
+
+## Ultimate Big Server Structure
+
+A professional SwiftX project should separate its concerns to make it easy to work on specific parts of the logic.
+
+<Files>
+  <Folder name="Sources" defaultOpen>
+    <Folder name="MyProject" defaultOpen>
+      <File name="main.swift" />
+      <Folder name="handlers">
+        <File name="users.swift" />
+        <File name="auth.swift" />
+        <File name="posts.swift" />
+      </Folder>
+      <Folder name="models">
+        <File name="User.swift" />
+        <File name="Post.swift" />
+      </Folder>
+      <Folder name="middleware">
+        <File name="auth_middleware.swift" />
+        <File name="logging.swift" />
+      </Folder>
+      <Folder name="plugins">
+        <File name="MyCustomPlugin.swift" />
+      </Folder>
+      <Folder name="services">
+        <File name="database.swift" />
+        <File name="third_party_api.swift" />
+      </Folder>
+    </Folder>
+    <Folder name="MyProjectTests">
+       <File name="XCTestManifests.swift" />
+    </Folder>
+  </Folder>
+  <File name="Package.swift" />
+  <File name=".env" />
+</Files>
+
+
+## Step-by-Step Organization
+
+<Steps>
+<Step>
+
+### Move Handlers to Separate Files
+Instead of writing inline closures in `main.swift`, define your handler functions as public functions.
+
+```swift
+// Sources/MyProject/handlers/users.swift
+import SwiftX
+
+public func userProfileHandler(req: Req, ctx: Context) -> Res {
+    let id = req.param("id") ?? "0"
+    return .json(["id": id])
+}
+```
+
+</Step>
+
+<Step>
+
+### Group Routes Together
+Use `app.group` to organize your API paths.
+
+```swift
+// Sources/MyProject/main.swift
+import SwiftX
+
+app.group("/api/v1") { api in
+    api.get("/user/:id", handler: userProfileHandler)
+    api.post("/user", handler: createUserHandler)
+}
+```
+
+</Step>
+
+<Step>
+
+### Use Services for Logic
+Keep your handlers thin. Move complex logic, database queries, and third-party API calls into separate services.
+
+```swift
+// Sources/MyProject/services/Database.swift
+public class DatabaseService {
+    public static func findUser(by id: String) -> User? {
+        // ... db logic here
+    }
+}
+```
+
+</Step>
+</Steps>
+
+## Modular Architecture
+
+For extremely large projects, you can even split your app into multiple Swift Packages, each with its own internal complexity, and bring them together in a single SwiftX server.
+
+<Callout type="info" title="Pro Tip">
+Use separate Packages for core libraries, shared models, and independent feature modules.
+</Callout>
+

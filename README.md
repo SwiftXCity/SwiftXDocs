@@ -1,45 +1,43 @@
-# docs
+# SwiftX Framework
 
-This is a Next.js application generated with
-[Create Fumadocs](https://github.com/fuma-nama/fumadocs).
 
-Run development server:
+**SwiftX** is a high-performance, developer-first web framework for Swift, built on the ultra-clean `SwiftXCore` runtime. It abstracts away low-level complexities to provide a **TitanPl-like** development experience without sacrificing speed.
 
-```bash
-npm run dev
-# or
-pnpm dev
-# or
-yarn dev
+## 🚀 Key Features
+
+- **Performance**: High-speed Radix Router and Managed Worker Pool.
+- **Multiplatform**: Native support for Windows, Linux, and macOS.
+- **Async First**: Seamless bridge with standard Swift concurrency.
+- **Plugin Driven**: Add only what you need (CORS, Static Files, etc.).
+- **DX Centric**: Clean APIs, type-safety, and great path parameters.
+
+## 📦 Quick Start
+
+```swift
+import SwiftX
+
+let app = SwiftX()
+
+app.get("/greet/:name") { req, _ in
+    let name = req.param("name") ?? "World"
+    return .json(["message": "Hello, \(name)!"])
+}
+
+app.start(port: 5100)
 ```
 
-Open http://localhost:3000 with your browser to see the result.
+## 📖 Documentation
 
-## Explore
+Visit [swiftx.city/docs](https://swiftx.city/docs) for full documentation, guides, and API reference.
 
-In the project, you can see:
+## 🛠️ Installation
 
-- `lib/source.ts`: Code for content source adapter, [`loader()`](https://fumadocs.dev/docs/headless/source-api) provides the interface to access your content.
-- `lib/layout.shared.tsx`: Shared options for layouts, optional but preferred to keep.
+```swift
+dependencies: [
+    .package(url: "https://github.com/swiftxcity/swiftx.git", from: "1.0.0")
+]
+```
 
-| Route                     | Description                                            |
-| ------------------------- | ------------------------------------------------------ |
-| `app/(home)`              | The route group for your landing page and other pages. |
-| `app/docs`                | The documentation layout and pages.                    |
-| `app/api/search/route.ts` | The Route Handler for search.                          |
+## ⚖️ License
 
-### Fumadocs MDX
-
-A `source.config.ts` config file has been included, you can customise different options like frontmatter schema.
-
-Read the [Introduction](https://fumadocs.dev/docs/mdx) for further details.
-
-## Learn More
-
-To learn more about Next.js and Fumadocs, take a look at the following
-resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js
-  features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-- [Fumadocs](https://fumadocs.dev) - learn about Fumadocs
+MIT License. Built for the next generation of Swift developers.
