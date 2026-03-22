@@ -28,7 +28,7 @@ app.start(port: 5100)
 
 ## 📖 Documentation
 
-Visit [swiftx.city/docs](https://swiftx.city/docs) for full documentation, guides, and API reference.
+Visit [swiftx.city/docs](https://swiftxdocs.vercel.app/docs) for full documentation, guides, and API reference.
 
 ## 🛠️ Installation
 
